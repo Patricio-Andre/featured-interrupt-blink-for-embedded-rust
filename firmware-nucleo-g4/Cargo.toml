@@ -1,0 +1,22 @@
+[package]
+name = "featured-interrupt-blink-for-embedded-rust"
+version = "0.2.3"
+edition = "2024"
+description = "Example project for blinking an LED using interrupts on the NUCLEO-G474RE using embedded Rust."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Patricio-Andre/NUCLEO-G474RE-blink-for-embedded-rust" 
+keywords = ["embedded", "stm32", "blink", "stm32g4", "stm32g474re"]
+categories = ["embedded", "hardware-support"]
+
+[dependencies]
+# common dependencies for diferent stm32 boards
+cortex-m = { workspace = true }
+cortex-m-rt = { workspace = true }
+panic-halt = { workspace = true }
+embedded-hal = { workspace = true }
+defmt = { workspace = true }
+defmt-rtt = { workspace = true }
+critical-section = { workspace = true }
+
+# exclusive to this hardware
+stm32g4xx-hal = { version = "0.0.1", features = ["stm32g474"], optional = true}

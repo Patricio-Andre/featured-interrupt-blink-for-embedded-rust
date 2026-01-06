@@ -13,21 +13,21 @@
 // `no_std`: embedded environment without the standard library.
 #![no_std]
 
+use stm32f4xx_hal as hal;
+
 // Import convenience traits for configuring pins and clocks.
 use hal::prelude::*;
 // Access device peripheral structures from the HAL.
 use hal::stm32;
-use stm32g4xx_hal::gpio::ExtiPin;
-use stm32g4xx_hal::gpio::Floating;
-use stm32g4xx_hal::gpio::Input;
-use stm32g4xx_hal::gpio::gpioc;
+use hal::gpio::{Input,
+                Floating, 
+                gpioc,
+                ExtiPin};
+
 
 // Example HAL structure
 
-use stm32g4xx_hal::syscfg::SysCfgExt;
-// Alias the HAL crate for consistent usage in the code.
-use stm32g4xx_hal as hal;
-
+use hal::syscfg::SysCfgExt;
 
 // `#[entry]` macro marks the program entry point.
 use cortex_m_rt::entry;
@@ -44,11 +44,11 @@ use core::cell::{Cell, RefCell};
 
 use cortex_m::interrupt::Mutex;
 
-use stm32g4xx_hal::gpio::SignalEdge as SignalEdge;
+use hal::gpio::SignalEdge as SignalEdge;
 
-use stm32g4xx_hal::interrupt;
+use hal::interrupt;
 
-// Alias for pin button
+// Alias the button pin - it can be used for both boards blackpill or nucleo
 type ButtonPin = gpioc::PC13<Input<Floating>>;
 
 // Setting Mutex for interupts
@@ -80,13 +80,12 @@ fn main() -> ! {
     let gpioa = dp.GPIOA.split(&mut rcc);
     let gpioc = dp.GPIOC.split(&mut rcc);
     // Setting clocks
-    // consumes the configuration!
     let clocks = rcc.clocks;
     let mut delay = cp.SYST.delay(&clocks);
     // Configure Button Pin for Interrupts
     
-    // Configure PA5 as push-pull output — LED pin on Nucleo boards.
-    let mut led = gpioa.pa5.into_push_pull_output();
+    // Configure PA0 as push-pull output — LED pin on Nucleo boards.
+    let mut led = gpioa.pa0.into_push_pull_output();
     // Configure PC13 as input. No need to me mutable, we're only reading it.
     let mut button = gpioc.pc13.into_floating_input();
     
@@ -99,10 +98,9 @@ fn main() -> ! {
     button.trigger_on_edge(&mut dp.EXTI, SignalEdge::Rising);
     // 4) Enable gpio interrupt for button
     button.enable_interrupt(&mut dp.EXTI);
-    // First unsafe code 🥳
     // Enable the external interrupt in the NVIC by passing the button interrupt number
     unsafe {
-        cortex_m::peripheral::NVIC::unmask(stm32g4xx_hal::interrupt::EXTI15_10);
+        cortex_m::peripheral::NVIC::unmask(hal::interrupt::EXTI15_10);
     }
     // Now that button is configured, move button into global context
     cortex_m::interrupt::free(|cs| {

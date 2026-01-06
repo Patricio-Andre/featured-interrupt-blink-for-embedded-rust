@@ -1,0 +1,10 @@
+[package]
+name = "common"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+embedded-hal = { workspace = true }
+defmt = { workspace = true }
+# Pode ter cortex-m se usar coisas genéricas de ARM (ex: delay de assembly)
+cortex-m = { workspace = true }
