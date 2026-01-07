@@ -14,11 +14,8 @@
 #![no_std]
 
 // Alias the HAL crate for consistent usage in the code.
-#[cfg(feature= "STM32G474RE")]
 use stm32g4xx_hal as hal;
 
-#[cfg(feature= "STM32F411CE")]
-use stm32f4xx_hal as hal;
 
 
 // Import convenience traits for configuring pins and clocks.
@@ -91,10 +88,7 @@ fn main() -> ! {
     // Configure Button Pin for Interrupts
     
     // Configure PA5 as push-pull output — LED pin on Nucleo boards.
-    #[cfg(feature = "STM32G474RE")]
     let mut led = gpioa.pa5.into_push_pull_output();
-    #[cfg(feature = "STM32F411CE")]
-    let mut led = gpioa.pa0.into_push_pull_output();
     // Configure PC13 as input. No need to me mutable, we're only reading it.
     let mut button = gpioc.pc13.into_floating_input();
     

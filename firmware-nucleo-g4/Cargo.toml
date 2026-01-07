@@ -1,5 +1,5 @@
 [package]
-name = "featured-interrupt-blink-for-embedded-rust"
+name = "NUCLEOG474RE-interrupt-blink-for-embedded-rust"
 version = "0.2.3"
 edition = "2024"
 description = "Example project for blinking an LED using interrupts on the NUCLEO-G474RE using embedded Rust."
@@ -19,4 +19,4 @@ defmt-rtt = { workspace = true }
 critical-section = { workspace = true }
 
 # exclusive to this hardware
-stm32g4xx-hal = { version = "0.0.1", features = ["stm32g474"], optional = true}
+stm32g4xx-hal = { version = "0.0.1", features = ["stm32g474"]}

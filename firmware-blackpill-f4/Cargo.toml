@@ -20,4 +20,4 @@ defmt-rtt = { workspace = true }
 critical-section = { workspace = true }
 
 # Hardware abstraction for the F4 family
-stm32f4xx-hal = {version = "0.23.0", features = ["stm32f411"], optional = true}
+stm32f4xx-hal = {version = "0.23.0", features = ["stm32f411"]}
